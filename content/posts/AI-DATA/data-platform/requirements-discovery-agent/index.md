@@ -1,6 +1,6 @@
 +++
 date = '2026-12-02T17:30:00+08:00'
-lastmod = '2026-12-03T00:14:00+08:00'
+lastmod = '2026-12-03T00:36:43+08:00'
 draft = false
 isCJKLanguage = true
 contentLanguage = 'zh-CN'
@@ -12,33 +12,68 @@ tags = ['需求分析', 'Agentic Workflow', '数据平台']
 featured = true
 +++
 
-**已有产品能做需求完善的核心工作。** Atlassian 在 Jira 中把澄清放进了现有工作项。Rovo 读取相关背景，提出问题，再由用户决定是否采纳改写后的描述。Productboard Spark 更接近完整的产品流程。它可以把粗略想法写成规格草案，附上客户证据和现有产品约束，让产品负责人逐项审阅修改、决定取舍。 [Jira Rovo 发布说明](https://confluence.atlassian.com/cloud/blog/2026/09/atlassian-cloud-changes-sep-21-to-sep-28-2026#AtlassianCloudchangesSep21toSep28,2026-PlanworkitemswithRovoFD-217562) · [Productboard Spark 规格工作流](https://support.productboard.com/hc/en-us/articles/52673247017619-Spark-Turn-ideas-into-specs)
+**已有产品能做到需求完善中的关键步骤。** Jira Rovo 能在工单里查背景、提问和建议改写。Productboard Spark 能把产品证据带入规格草案，并让负责人审阅修改。对数据平台，更合适的做法是在**提交之后、正式评审之前**增加一个完善环节，让 Agent 整理事实和建议，用户确认范围，负责人决定是否做、何时做。
 
-对数据平台，我建议把它放在**用户提交需求之后、正式评审之前**。Agent 补查项目背景，追问会改变方案的信息，必要时用流程图核对理解，再把合理性、必要性和紧急性的依据写进需求文档。用户确认意图和范围，负责人决定是否投入、何时做。
-
-截至 2026 年 12 月 3 日，公开资料支持上述各环节有可借鉴的做法。我没有找到一个公开案例，在数据平台场景中验证了从一句话提需到图文确认、价值研判和交接的完整流程。下文据此区分现有做法和本文建议。
+截至 2026 年 12 月 3 日，我没有找到公开案例验证这套流程在数据平台上端到端可用。下文区分已有实践和本文的架构建议。
 
 <!--more-->
 
 ## 已有实践解决了哪一段？
 
-社区工具更适合借鉴具体规则。**BMAD 说明什么情况下可以不问，Spec Kit 说明讨论是否值得做之前要找什么证据。** BMAD 允许在意图已明确且取得共识时跳过澄清。Spec Kit 的 Idea Assessment 要求同时找支持和反对的证据，并比较备选方案与不做的代价。到草案复核阶段，Kiro 会逐项指出互相矛盾的需求、含糊的约束和遗漏的边界，让用户选择修正或保留。这些是三个不同的环节，不必选一个框架覆盖全部。 [BMAD 澄清指南](https://docs.bmad-method.org/clarify/clarify-the-idea/) · [Spec Kit Idea Assessment](https://github.github.io/spec-kit/guides/assessment.html) · [Kiro 需求分析](https://kiro.dev/docs/specs/analyze-requirements/)
+{{< codex-table label="公开实践与可借鉴的能力" compact="true" >}}
+| 环节 | 可以借鉴的做法 |
+| --- | --- |
+| 补背景与澄清 | **Jira Rovo** 在现有工单里查背景、问问题，再由用户采纳改写。**BMAD** 在意图已经明确时允许跳过澄清。 [Rovo 发布说明](https://confluence.atlassian.com/cloud/blog/2026/09/atlassian-cloud-changes-sep-21-to-sep-28-2026#AtlassianCloudchangesSep21toSep28,2026-PlanworkitemswithRovoFD-217562) · [BMAD 澄清指南](https://docs.bmad-method.org/clarify/clarify-the-idea/) |
+| 判断是否值得做 | **Spec Kit** 同时找正反证据、比较备选方案。**ServiceNow** 的企业流程也要求记录不做的风险，由负责人推进评审。 [Spec Kit Idea Assessment](https://github.github.io/spec-kit/guides/assessment.html) · [ServiceNow 需求管理流程](https://www.servicenow.com/docs/r/it-business-management/strategic-planning/demand-default-playbook-stages.html) |
+| 完善与复核文档 | **Spark** 将客户证据、草案和待确认问题放在一起。**Kiro** 将矛盾、歧义和遗漏逐项交给用户处理。 [Spark 规格工作流](https://support.productboard.com/hc/en-us/articles/52673247017619-Spark-Turn-ideas-into-specs) · [Kiro 需求分析](https://kiro.dev/docs/specs/analyze-requirements/) |
+{{< /codex-table >}}
 
-工业界也有相邻实践，但证据不能跨阶段使用。ServiceNow 的需求管理流程要求记录业务理由、假设和不做的风险，再由有职责的人推进评审。它提供的是企业需求治理的参考，不是 AI 能自主裁决的证据。Thoughtworks 团队报告使用 OpenSpec 后，已有代码库中的 Agent 改动更可预测、意外修改更少。这支持在需求已经明确后用规格约束开发，不回答前面的访谈和价值研判怎么做。 [ServiceNow 需求管理流程](https://www.servicenow.com/docs/r/it-business-management/strategic-planning/demand-default-playbook-stages.html) · [Thoughtworks Technology Radar](https://www.thoughtworks.com/en-us/radar/tools/openspec)
+这些资料说明了功能和流程，不等于验证了使用效果。Thoughtworks 对 OpenSpec 的团队经验有参考价值，但它观察的是已有代码库中的开发改动，不是业务用户如何把需求说清楚。因此，OpenSpec 更适合作为交接后的参考，不是需求入口的主方案。 [Thoughtworks Technology Radar](https://www.thoughtworks.com/en-us/radar/tools/openspec)
+
+## 推荐架构：用同一份需求记录连接证据、图和正文
+
+**沿用现有需求入口和正式评审流程，在两者之间增加一个完善环节。** 图中是面向数据平台的设计建议，不是某个框架的原样实现。
+
+{{< mermaid >}}
+---
+config:
+  flowchart:
+    nodeSpacing: 10
+    rankSpacing: 24
+    padding: 5
+    diagramPadding: 4
+---
+flowchart TD
+  accTitle: 数据平台需求完善 Agent 的架构
+  accDescr: 需求入口和项目资料提供输入。Agent 更新带来源和版本的需求记录，从同一记录生成图文草稿。用户纠正时回到 Agent，确认后才交给正式评审。
+  Intake["需求入口<br/>原文、项目"]:::client
+  Context["项目证据<br/>工单、目录"]:::storage
+  Agent["需求完善 Agent<br/>补背景、追问、研判"]:::service
+  Record["需求记录<br/>来源、状态、版本"]:::storage
+  Draft["图文草稿<br/>用户核对并确认"]:::client
+  Review["现有正式评审<br/>决定投入和排期"]:::engine
+  Intake --> Agent
+  Context -->|只读| Agent
+  Agent --> Record --> Draft
+  Draft -. 用户纠正 .-> Agent
+  Draft -->|交接确认版| Review
+{{< /mermaid >}}
+
+- **项目证据只读。** 项目资料回答现有口径、已有能力和下游依赖。用户回答目标和业务时机。查不到不等于不存在，冲突的来源保留到复核。
+- **流程图和正文共用同一份记录。** 每条关键内容至少区分有来源的事实、Agent 建议和待确认项。用户改正范围时，先更新记录，再更新图和正文。新版本不能沿用旧确认。
+- **保留正式评审。** 草案可以在证据不齐时展示，但阻塞判断的问题仍未解决时，只能标为待补充。确认当前版本是交接动作，不自动通过评审或承诺排期。
+
+Rovo 和 Spark 提供了用背景完善草案、由人确认的先例。本文进一步建议把指标口径、下游依赖和用户确认归入同一份版本记录，避免图、正文和评审各自依据不同版本。 [Rovo 发布说明](https://confluence.atlassian.com/cloud/blog/2026/09/atlassian-cloud-changes-sep-21-to-sep-28-2026#AtlassianCloudchangesSep21toSep28,2026-PlanworkitemswithRovoFD-217562) · [Spark 的证据与版本记录](https://support.productboard.com/hc/en-us/articles/52673247017619-Spark-Turn-ideas-into-specs)
 
 ## 从一句话到一份可评审的文档
 
 ### 先查项目，再问会改变方案的问题
 
-已知项目时，先读获准访问的项目说明、历史需求和已有功能。不能确认是哪一个项目时，只请用户提供能定位的线索，例如项目名或页面链接。**资料解决“现在有什么”，用户补充“为什么需要改”。** 旧文档只能说明曾有相关能力，不代表现在仍可用。若资料缺失或互相冲突，就注明待核实，不把猜测写成现状。
+只问答案会改变范围、方案或时机的问题。定位不了项目时，先请用户提供项目名或页面链接。意图和范围已经清楚时，直接整理，不让用户再走一轮访谈。受控研究表明，模型生成的追问在清晰度、相关性和信息量上不逊于实验中的人工提问，但这不是生产环境中的访谈成功率。 [BMAD 澄清指南](https://docs.bmad-method.org/clarify/clarify-the-idea/) · [需求访谈追问实验](https://arxiv.org/abs/2507.02858)
 
-追问集中在会改变后续决定的信息，例如目标用户、受影响的结果和不处理的后果。其余细节可留到草案中标为待确认。一个句子也可能足够明确，没必要让所有需求都经历一场访谈。受控研究表明，模型生成的追问在实验中的清晰度、相关性和信息量不逊于实验中的人工提问，但这不是生产环境中的访谈成功率。 [BMAD 澄清指南](https://docs.bmad-method.org/clarify/clarify-the-idea/) · [需求访谈追问实验](https://arxiv.org/abs/2507.02858)
+### 只画需要核对的分岔
 
-### 在图上确认分歧，不在文末补图
-
-如果需求涉及多个角色、处理步骤或数据去向，让 Agent 先画出它理解的**当前流程**，再画有改动的部分。请用户确认一个具体分岔，例如异常记录是排除还是转人工处理，而不是笼统地问“这张图对不对”。用文字就能确认的单一变化，不需要画图。
-
-Rovo 已能在 Confluence 白板里根据上下文生成简单流程图。IIBA 的业务分析实践也把现状和目标流程图用于需求沟通。这两项分别说明图可生成、流程建模有方法先例，并不保证生成的图正确。因此这里的设计是**先确认流程节点，再把确认结果同步进需求正文**。 [Confluence 白板官方说明](https://support.atlassian.com/confluence-cloud/docs/smart-create-for-whiteboards/) · [IIBA 需求协作实践](https://www.iiba.org/professional-development/knowledge-centre/articles/engaging-stakeholders-in-elicitation-and-collaboration/)
+当多个角色、步骤或数据去向容易产生歧义时，区分现状与拟议变化，让用户确认具体节点，例如异常记录是排除还是转人工处理。Rovo 说明流程图可由上下文生成，IIBA 说明现状和目标流程图可用于需求沟通。两者都不能替代用户确认图里的事实。 [Confluence 白板官方说明](https://support.atlassian.com/confluence-cloud/docs/smart-create-for-whiteboards/) · [IIBA 需求协作实践](https://www.iiba.org/professional-development/knowledge-centre/articles/engaging-stakeholders-in-elicitation-and-collaboration/)
 
 ### 研判三个问题，不给一个总分
 
@@ -50,7 +85,7 @@ Rovo 已能在 Confluence 白板里根据上下文生成简单流程图。IIBA �
 | **紧急性** · 为什么必须现在处理？ | 具体截止事件、延期的实际后果，以及能否先用临时办法满足这次任务。 |
 {{< /codex-table >}}
 
-把三者分开是本文的设计建议。一个需求可以合理但不必新建，也可以很急但只需要临时处理。Spec Kit 比较正反证据和备选方案，ServiceNow 记录不做的风险，这些方法都比给一句原始需求打分更适合追溯判断。对于没有证据的问题，Agent 可以指出还需要谁确认，但不代替负责人作决定。一项针对两个需求集的基准预印本也指出，模型尤其容易漏掉必要性和正确性问题。这个结果不应外推为所有模型的准确率，但足以提醒我们保留人工判断。 [Spec Kit Idea Assessment](https://github.github.io/spec-kit/guides/assessment.html) · [ServiceNow 需求管理流程](https://www.servicenow.com/docs/r/it-business-management/strategic-planning/demand-default-playbook-stages.html) · [需求质量评估预印本](https://arxiv.org/abs/2609.03230)
+一个需求可以合理但不必新建，也可以很急但只需要临时处理。三个判断各写依据和未知，不合成总分。针对两个需求集的预印本发现，受测模型尤其容易漏掉必要性与正确性问题，不能把文档是否工整当作判断是否可靠。 [需求质量评估预印本](https://arxiv.org/abs/2609.03230)
 
 ### 交接的是确认过的需求，不是聊天摘要
 
@@ -58,8 +93,30 @@ Rovo 已能在 Confluence 白板里根据上下文生成简单流程图。IIBA �
 
 ## 改指标，还是改报表？
 
-假设业务用户提出「下周把订单量改成只算已支付订单」。Agent 查到项目数据字典中的共享指标按创建时间统计全部订单，而财务流程按支付时间统计已付款订单。它把当前理解画成两条路径给用户确认。用户随后澄清，只有下周经营会需要看已支付订单，不要求变更其他报表的口径。
+假设用户提出「下周把订单量改成只算已支付订单」。查阅项目数据字典并确认用途后，Agent 发现用户真正要的是经营会上的数据，其他下游报表仍依赖原口径。**改的是经营会报表，不是共享指标。**
 
-这时，**调整经营会报表比替换共享指标更符合目标**。有没有必要开发，取决于报表现有筛选能否满足。紧急的是会议前拿到数据，不一定是下周上线。交接文档应记录不改共享指标、会议日期和筛选能力待核实，并约定用同一批订单核对结果，确认经营会报表按支付时间统计且不计入未付款订单，其他报表口径保持不变。这个例子是设计推演，不是实测。
+{{< mermaid >}}
+---
+config:
+  htmlLabels: false
+  themeVariables:
+    fontSize: 15px
+  flowchart:
+    nodeSpacing: 12
+    rankSpacing: 24
+    padding: 4
+    diagramPadding: 2
+---
+flowchart TD
+  accTitle: 同一份订单数据对应不同统计口径
+  accDescr: 共享指标按创建时间统计全部订单并保持不变。经营会报表按支付时间统计已付款订单，需先核实现有筛选能否满足。
+  Orders["同一份订单数据"]:::storage
+  Orders --> Created["创建时间<br/>全部订单"]:::service
+  Orders --> Paid["支付时间<br/>已付款"]:::service
+  Created --> Shared["共享报表<br/>口径不变"]:::storage
+  Paid --> Meeting["经营会<br/>查筛选"]:::client
+{{< /mermaid >}}
+
+会议日期决定何时需要数据，现有筛选能力决定是否要开发。交接时，用同一批订单核对两条路径，确认经营会报表不计入未付款订单，其他报表口径保持不变。这个例子是设计推演，不是实测。
 
 一份需求文档是否得到完善，不妨问一句，**接手人能否看出为什么选择这个范围，以及什么新证据会改变这个判断？** 如果只能看出字段已经填齐，评审时仍要从头问起，Agent 做的就只是改写。
