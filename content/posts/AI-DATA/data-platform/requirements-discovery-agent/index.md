@@ -8,7 +8,7 @@ title = '需求完善 Agent：从一句话提需，到有背景、有图示、�
 description = '面向数据平台的需求完善与研判 Agent 深度调研：比较 BMAD、Spec Kit、OpenSpec、Kiro，结合产品发现、工业实践与研究证据，设计背景补全、递进追问、流程图确认、合理性必要性紧急性研判和需求文档闭环。'
 summary = '不是给需求打分，也不是把一句话扩写成 PRD。Agent 应帮助用户弄清真正的问题，补齐项目背景，用图文消除理解分歧，讨论是否值得做、是否必须现在做，最终形成可交接的需求文档。'
 categories = ['数据平台', 'AgentAI']
-tags = ['需求分析', 'Product Discovery', 'Agentic Workflow', 'BMAD', 'Spec Kit', 'OpenSpec', '数据平台']
+tags = ['需求分析', 'Agentic Workflow', '数据平台']
 featured = true
 +++
 
