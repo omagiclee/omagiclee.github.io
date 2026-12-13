@@ -1,0 +1,113 @@
+<style>
+.album-estimate {
+  --edge: #ccdbe4;
+  --surface: #f3f8fa;
+  --accent: #146583;
+  border: 1px solid var(--edge);
+  border-radius: .65rem;
+  padding: 1rem;
+  margin: 1.25rem 0;
+  background: var(--surface);
+  font-size: .9rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+[theme=dark] .album-estimate {
+  --edge: #475563;
+  --surface: #282f3a;
+  --accent: #8ed3e5;
+  color-scheme: dark;
+}
+.album-estimate .estimate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .8rem 1rem;
+  margin: .9rem 0;
+}
+.album-estimate label { min-width: 0; }
+.album-estimate :is(input, select, button) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.45rem;
+  padding: .25rem .5rem;
+  margin-top: .25rem;
+  border: 1px solid var(--edge);
+  border-radius: .35rem;
+  font: inherit;
+  font-size: 1rem;
+}
+.album-estimate button {
+  align-self: end;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.album-estimate .estimate-results {
+  border-top: 1px solid var(--edge);
+  padding-top: .9rem;
+}
+.album-estimate output {
+  display: block;
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 460px) {
+  .album-estimate { padding: .8rem; font-size: .82rem; }
+  .album-estimate .estimate-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+  .album-estimate .estimate-results div:last-child { grid-column: 1 / -1; }
+}
+</style>
+<form class="album-estimate" aria-label="相册索引估算器" autocomplete="off">
+  <strong>索引容量与建库时间</strong>
+  <div class="estimate-grid">
+    <label>照片数<input name="photos" type="number" min="0" value="100000" required></label>
+    <label>视频总时长（小时）<input name="hours" type="number" min="0" step="any" value="100"></label>
+    <label>步长（秒）<input name="stride" type="number" min="0.1" step="any" value="6"></label>
+    <label>向量维度<select name="dims"><option>2048</option><option>1024</option><option>512</option><option>256</option></select></label>
+    <label>向量存储精度<select name="bytes"><option value="2">FP16</option><option value="4">FP32</option></select></label>
+    <label>实际片段数（可选）<input name="clips" type="number" min="0" placeholder="覆盖估算值"></label>
+    <label>毫秒 / 张（可选）<input name="picMs" type="number" min="0.001" step="any" placeholder="填实测值"></label>
+    <label>毫秒 / 窗（可选）<input name="clipMs" type="number" min="0.001" step="any" placeholder="填实测值"></label>
+    <button type="reset">恢复示例</button>
+  </div>
+  <div class="estimate-grid estimate-results" aria-live="polite">
+    <div>视频片段数<output name="windows">60,000</output></div>
+    <div>纯向量容量<output name="storage">625 MiB</output></div>
+    <div>串行处理时间<output name="duration">待填实测值</output></div>
+  </div>
+  <small>只在当前页面计算。容量不含模型、原片、缩略图和数据库开销。时间按照片和视频先后处理估算。</small>
+  <noscript>需要启用 JavaScript 才能修改估算结果。</noscript>
+</form>
+<script>
+(() => {
+  const form = document.currentScript.previousElementSibling;
+  const f = form.elements;
+  const number = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2});
+  function display(n, unit) {
+    return (n > 0 && n < 0.01 ? '<0.01' : number.format(n)) + ' ' + unit;
+  }
+  function update() {
+    const exact = f.clips.value !== '' && !f.clips.validity.badInput;
+    f.hours.disabled = f.stride.disabled = exact;
+    f.hours.required = f.stride.required = !exact;
+    if (!form.checkValidity()) {
+      f.windows.value = f.storage.value = f.duration.value = '请检查输入';
+      return;
+    }
+    const photos = Number(f.photos.value);
+    const clips = exact ? Number(f.clips.value) : Math.ceil(f.hours.value * 3600 / f.stride.value);
+    const mib = (photos + clips) * f.dims.value * f.bytes.value / 1048576;
+    f.windows.value = number.format(clips);
+    f.storage.value = mib >= 1024 ? display(mib / 1024, 'GiB') : display(mib, 'MiB');
+    const missing = (photos && !f.picMs.value) || (clips && !f.clipMs.value);
+    const ms = photos * f.picMs.value + clips * f.clipMs.value;
+    f.duration.value = missing ? '待填实测值' : display(ms / 3600000, '小时');
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('reset', () => setTimeout(update, 0));
+  form.addEventListener('submit', event => event.preventDefault());
+  update();
+})();
+</script>
