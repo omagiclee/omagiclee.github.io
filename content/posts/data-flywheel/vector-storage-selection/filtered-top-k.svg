@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 342" width="600" height="342" role="img" aria-labelledby="title desc">
+  <title id="title">项目过滤如何影响前十条结果</title>
+  <desc id="desc">每行按距离排列十个候选，只有最后一个属于项目零。前四行命中四条，继续扫描六行，共命中十条。</desc>
+  <rect width="600" height="342" rx="15" fill="#f6f8fb"/>
+  <defs>
+    <g id="row" fill="#bbc8d7">
+      <circle cx="0" r="6"/><circle cx="24" r="6"/><circle cx="48" r="6"/>
+      <circle cx="72" r="6"/><circle cx="96" r="6"/><circle cx="120" r="6"/>
+      <circle cx="144" r="6"/><circle cx="168" r="6"/><circle cx="192" r="6"/>
+      <rect x="208" y="-8" width="16" height="16" rx="3" fill="currentColor"/>
+    </g>
+  </defs>
+  <g fill="#203651" font-family="system-ui, sans-serif" font-size="18">
+    <text x="24" y="34" font-weight="600">按距离从近到远排列</text>
+    <circle cx="335" cy="27" r="6" fill="#bbc8d7"/><text x="349" y="34">被过滤</text>
+    <rect x="440" y="19" width="16" height="16" rx="3" fill="#245fa9"/><text x="465" y="34">项目 0</text>
+    <g transform="translate(38 66)">
+      <g color="#245fa9"><use href="#row"/><use href="#row" y="26"/><use href="#row" y="52"/><use href="#row" y="78"/></g>
+      <g color="#087663"><use href="#row" y="112"/><use href="#row" y="138"/><use href="#row" y="164"/><use href="#row" y="190"/><use href="#row" y="216"/><use href="#row" y="242"/></g>
+    </g>
+    <path d="M22 161H578" stroke="#9aabbd" stroke-dasharray="5 5"/>
+    <g font-size="22" font-weight="650">
+      <text x="305" y="95" fill="#245fa9">前 40 条，命中 4 条</text>
+      <text x="305" y="229" fill="#087663">再看 60 条，补齐 6 条</text>
+    </g>
+    <text x="305" y="127">ID 10、20、30、40</text>
+    <text x="305" y="261">ID 50、60、…、100</text>
+  </g>
+</svg>
