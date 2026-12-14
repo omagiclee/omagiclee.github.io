@@ -1,0 +1,72 @@
+<style>
+.ink-proof {
+  background: #fffdf8;
+  color: #102f4c;
+  color-scheme: light;
+  margin: 1.5rem 0;
+  padding: clamp(14px,3vw,28px);
+  border: 1px solid #bdced3;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(16px,3vw,28px);
+  font: 16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  text-align: left;
+  container-type: inline-size;
+}
+.ink-proof svg {display:block;width:100%;height:auto;isolation:isolate}
+.ink-proof .ink-wave {mix-blend-mode:multiply}
+.ink-proof fieldset {padding:0;margin:0;border:0;min-width:0}
+.ink-proof legend {padding:0;width:100%;color:inherit;font:inherit}
+.ink-proof legend b {display:block;font-size:1.65em;line-height:1.3;letter-spacing:.04em;margin-bottom:4px}
+.ink-proof legend span {font-size:.9em}
+.ink-proof .ink-checks {display:flex;flex-wrap:wrap;gap:0 18px;margin:10px 0}
+.ink-proof label {display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:600}
+.ink-proof input[type=checkbox] {margin:0;width:20px;height:20px;accent-color:#102f4c;cursor:pointer}
+.ink-proof input:focus-visible {outline:3px solid #102f4c;outline-offset:3px}
+.ink-proof .ink-note {font-size:.91em;min-height:3.2em;border-top:1px solid #bdced3;padding-top:10px}
+.ink-proof .ink-note span {display:none}
+.ink-proof:has(.ink-red:checked):has(.ink-blue:checked) .ink-both,
+.ink-proof:has(.ink-red:checked):has(.ink-blue:not(:checked)) .ink-day,
+.ink-proof:has(.ink-red:not(:checked)):has(.ink-blue:checked) .ink-sea,
+.ink-proof:has(.ink-red:not(:checked)):has(.ink-blue:not(:checked)) .ink-paper {display:block}
+.ink-proof:has(.ink-red:not(:checked)) .ink-sun,
+.ink-proof:has(.ink-blue:not(:checked)) .ink-wave {display:none}
+@container (max-width:510px) {
+  .ink-proof svg, .ink-proof fieldset {grid-column:1/-1}
+  .ink-proof svg {max-width:340px;justify-self:center}
+  .ink-proof legend b {font-size:1.4em}
+  .ink-proof .ink-checks {margin:4px 0;gap:0 12px;font-size:.93em}
+}
+</style>
+<div class="ink-proof" role="group" aria-label="双色版画互动示例">
+  <svg viewBox="0 0 360 296" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <path fill="none" stroke="#102f4c" stroke-width="1.2" d="M0 10h20M10 0v20M340 10h20M350 0v20M0 286h20M10 276v20M340 286h20M350 276v20"/>
+    <g class="ink-sun" fill="#ff583b">
+      <circle cx="203" cy="132" r="101"/>
+      <path d="M41 80q13-4 23 4q9-14 26-12q-15 4-24 20q-10-10-25-12M83 52q11-1 17 4q7-10 18-9q-10 3-17 15q-9-8-18-10"/>
+    </g>
+    <g class="ink-wave" fill="#009bad">
+      <path d="M14 134Q50 151 95 137T182 134T262 133T346 115V254Q265 238 203 259T80 260L14 247Z"/>
+      <path d="M14 126Q48 144 100 129Q58 147 14 130ZM258 126Q281 124 300 112T346 101V106Q325 105 301 117T258 126Z"/>
+      <g fill="none" stroke="#fffdf8" stroke-linecap="round">
+        <path stroke-width="4" d="M12 178Q48 198 103 177T202 177T285 175T351 155M32 229Q77 244 117 223T213 217T304 203"/>
+        <path stroke-width="2" d="M22 160Q51 173 84 164M47 197Q77 200 117 181M93 166Q139 144 179 154M219 163Q253 174 292 151M267 192Q306 169 341 169M57 246Q83 254 116 238M158 238Q193 228 212 235T277 232M171 197Q198 198 217 204"/>
+        <path stroke-width="7" d="M112 199l19-3m-3-30 24-2m-20 60 29-3m8-71 17 2m-32 35 25 1m-26 63 31-5m20-87 8 2"/>
+      </g>
+    </g>
+  </svg>
+  <fieldset>
+    <legend><b>印一场日落</b><span>双色版画体验课，每场 2 小时</span></legend>
+    <div class="ink-checks">
+      <label><input class="ink-red" type="checkbox" checked>朱红的太阳</label>
+      <label><input class="ink-blue" type="checkbox" checked>湖蓝的海浪</label>
+    </div>
+    <div class="ink-note" role="status" aria-atomic="true">
+      <span class="ink-both">两层重叠，海面上多了一块深色。</span>
+      <span class="ink-day">只印朱红。太阳的下半圈露出来了。</span>
+      <span class="ink-sea">只印湖蓝。海面上的深色消失了。</span>
+      <span class="ink-paper">现在是白纸。勾选一种颜色，印上第一层。</span>
+    </div>
+  </fieldset>
+</div>
