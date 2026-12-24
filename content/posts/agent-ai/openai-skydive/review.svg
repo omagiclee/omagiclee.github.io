@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif"><title>片头少两帧，比较位置也要跟着变</title><defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b62"/></marker></defs>
+<rect x="0" y="0" width="800" height="640" rx="16" fill="#f5f8f8"/>
+<rect x="0" y="0" width="800" height="80" rx="0" fill="#142f43"/>
+<text x="32" y="51" font-size="31" font-weight="650" text-anchor="start" fill="#fff">片头少两帧，比较位置也要跟着变</text>
+<text x="760" y="50" font-size="28" font-weight="650" text-anchor="end" fill="#9cddd3">03</text>
+<text x="34" y="150" font-size="26" font-weight="650" text-anchor="start" fill="#142f43">源帧</text>
+<rect x="180" y="110" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="232" y="149" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">238</text>
+<rect x="298" y="110" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="350" y="149" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">239</text>
+<rect x="416" y="110" width="104" height="58" rx="10" fill="#006b62"/>
+<text x="468" y="149" font-size="29" font-weight="650" text-anchor="middle" fill="#fff">240</text>
+<rect x="534" y="110" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="586" y="149" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">241</text>
+<rect x="652" y="110" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="704" y="149" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">242</text>
+<text x="34" y="224" font-size="26" font-weight="650" text-anchor="start" fill="#142f43">A 帧号</text>
+<rect x="180" y="184" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="232" y="223" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">238</text>
+<rect x="298" y="184" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="350" y="223" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">239</text>
+<rect x="416" y="184" width="104" height="58" rx="10" fill="#006b62"/>
+<text x="468" y="223" font-size="29" font-weight="650" text-anchor="middle" fill="#fff">240</text>
+<rect x="534" y="184" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="586" y="223" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">241</text>
+<rect x="652" y="184" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="704" y="223" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">242</text>
+<text x="34" y="298" font-size="26" font-weight="650" text-anchor="start" fill="#142f43">B 帧号</text>
+<rect x="180" y="258" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="232" y="297" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">236</text>
+<rect x="298" y="258" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="350" y="297" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">237</text>
+<rect x="416" y="258" width="104" height="58" rx="10" fill="#006b62"/>
+<text x="468" y="297" font-size="29" font-weight="650" text-anchor="middle" fill="#fff">238</text>
+<rect x="534" y="258" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="586" y="297" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">239</text>
+<rect x="652" y="258" width="104" height="58" rx="10" fill="#e4eced"/>
+<text x="704" y="297" font-size="29" font-weight="650" text-anchor="middle" fill="#142f43">240</text>
+<text x="400" y="364" font-size="28" font-weight="650" text-anchor="middle" fill="#006b62">源帧 240  对应  A 240  和  B 238</text>
+<path d="M32 394L768 394" stroke="#bdcfce" stroke-width="2"/>
+<rect x="27" y="430" width="230" height="174" rx="10" fill="#d9efe9"/>
+<text x="142" y="478" font-size="29" font-weight="650" text-anchor="middle" fill="#006b62">程序配对</text>
+<text x="142" y="530" font-size="25" font-weight="400" text-anchor="middle" fill="#142f43">校验帧号</text>
+<text x="142" y="566" font-size="25" font-weight="400" text-anchor="middle" fill="#142f43">还原源坐标</text>
+<path d="M258 516L282 516" stroke="#006b62" stroke-width="3" marker-end="url(#head)"/>
+<rect x="285" y="430" width="230" height="174" rx="10" fill="#ffeadc"/>
+<text x="400" y="478" font-size="29" font-weight="650" text-anchor="middle" fill="#ad421e">人选区域</text>
+<text x="400" y="530" font-size="25" font-weight="400" text-anchor="middle" fill="#142f43">从车牌切换</text>
+<text x="400" y="566" font-size="25" font-weight="400" text-anchor="middle" fill="#142f43">到路灯边缘</text>
+<path d="M516 516L540 516" stroke="#006b62" stroke-width="3" marker-end="url(#head)"/>
+<rect x="543" y="430" width="230" height="174" rx="10" fill="#d9efe9"/>
+<text x="658" y="478" font-size="29" font-weight="650" text-anchor="middle" fill="#006b62">程序裁剪</text>
+<text x="658" y="530" font-size="25" font-weight="400" text-anchor="middle" fill="#142f43">两版各三帧</text>
+<text x="658" y="566" font-size="25" font-weight="400" text-anchor="middle" fill="#142f43">独立核验</text>
+</svg>

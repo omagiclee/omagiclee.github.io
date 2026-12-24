@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="618" viewBox="0 0 800 618" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif"><title>动作发出前，再确认一次屏幕状态</title><defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b62"/></marker></defs>
+<rect x="0" y="0" width="800" height="618" rx="16" fill="#f5f8f8"/>
+<rect x="0" y="0" width="800" height="80" rx="0" fill="#142f43"/>
+<text x="32" y="51" font-size="31" font-weight="650" text-anchor="start" fill="#fff">动作发出前，再确认一次屏幕状态</text>
+<text x="760" y="50" font-size="28" font-weight="650" text-anchor="end" fill="#9cddd3">05</text>
+<rect x="40" y="104" width="604" height="64" rx="10" fill="#d9efe9"/>
+<text x="61" y="146" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">输入</text>
+<text x="164" y="146" font-size="25" font-weight="400" text-anchor="start" fill="#142f43">桌面画面、语音和指针轨迹</text>
+<path d="M340 168L340 190" stroke="#006b62" stroke-width="3" marker-end="url(#head)"/>
+<rect x="40" y="192" width="604" height="64" rx="10" fill="#d9efe9"/>
+<text x="61" y="234" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">状态</text>
+<text x="164" y="234" font-size="25" font-weight="400" text-anchor="start" fill="#142f43">对齐时间，识别窗口与目标</text>
+<path d="M340 256L340 278" stroke="#006b62" stroke-width="3" marker-end="url(#head)"/>
+<rect x="40" y="280" width="604" height="64" rx="10" fill="#d9efe9"/>
+<text x="61" y="322" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">决策</text>
+<text x="164" y="322" font-size="25" font-weight="400" text-anchor="start" fill="#142f43">选择动作，记录依据的画面</text>
+<path d="M340 344L340 366" stroke="#006b62" stroke-width="3" marker-end="url(#head)"/>
+<rect x="40" y="368" width="604" height="64" rx="10" fill="#ffeadc"/>
+<text x="61" y="410" font-size="27" font-weight="650" text-anchor="start" fill="#ad421e">检查</text>
+<text x="164" y="410" font-size="25" font-weight="400" text-anchor="start" fill="#142f43">权限是否允许？目标还在吗？</text>
+<path d="M340 432L340 454" stroke="#006b62" stroke-width="3" marker-end="url(#head)"/>
+<rect x="40" y="456" width="604" height="64" rx="10" fill="#d9efe9"/>
+<text x="61" y="498" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">执行</text>
+<text x="164" y="498" font-size="25" font-weight="400" text-anchor="start" fill="#142f43">提交动作，观察结果并更新状态</text>
+<path d="M644 488L691 488" stroke="#006b62" stroke-width="3"/>
+<path d="M691 488L691 136" stroke="#006b62" stroke-width="3"/>
+<path d="M691 136L646 136" stroke="#006b62" stroke-width="3" marker-end="url(#head)"/>
+<text x="723" y="253" font-size="26" font-weight="650" text-anchor="start" fill="#006b62">重</text>
+<text x="723" y="293" font-size="26" font-weight="650" text-anchor="start" fill="#006b62">新</text>
+<text x="723" y="333" font-size="26" font-weight="650" text-anchor="start" fill="#006b62">观</text>
+<text x="723" y="373" font-size="26" font-weight="650" text-anchor="start" fill="#006b62">察</text>
+<text x="40" y="579" font-size="26" font-weight="650" text-anchor="start" fill="#ad421e">用户叫停或目标改变时，取消尚未执行的旧动作。</text>
+</svg>

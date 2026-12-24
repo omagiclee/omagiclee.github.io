@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="474" viewBox="0 0 800 474" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif"><title>同一个要求，五种说法</title><defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b62"/></marker></defs>
+<rect x="0" y="0" width="800" height="474" rx="16" fill="#f5f8f8"/>
+<rect x="0" y="0" width="800" height="80" rx="0" fill="#142f43"/>
+<text x="32" y="51" font-size="31" font-weight="650" text-anchor="start" fill="#fff">同一个要求，五种说法</text>
+<text x="760" y="50" font-size="28" font-weight="650" text-anchor="end" fill="#9cddd3">01</text>
+<text x="36" y="132" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">命令行</text>
+<text x="218" y="132" font-size="26" font-weight="400" text-anchor="start" fill="#142f43">调用绘图命令，传入图例位置参数</text>
+<path d="M36 160L764 160" stroke="#bdcfce" stroke-width="2"/>
+<text x="36" y="204" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">图形界面</text>
+<text x="218" y="204" font-size="26" font-weight="400" text-anchor="start" fill="#142f43">选中图例，打开位置菜单，点右侧</text>
+<path d="M36 232L764 232" stroke="#bdcfce" stroke-width="2"/>
+<text x="36" y="276" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">对话助手</text>
+<text x="218" y="276" font-size="26" font-weight="400" text-anchor="start" fill="#142f43">“怎么把图例移到右边？”</text>
+<path d="M36 304L764 304" stroke="#bdcfce" stroke-width="2"/>
+<text x="36" y="348" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">任务委托</text>
+<text x="218" y="348" font-size="26" font-weight="400" text-anchor="start" fill="#142f43">“把这组图的图例统一放在右边。”</text>
+<rect x="18" y="377" width="764" height="70" rx="10" fill="#d9efe9"/>
+<text x="36" y="420" font-size="27" font-weight="650" text-anchor="start" fill="#006b62">实时协作</text>
+<text x="218" y="420" font-size="26" font-weight="650" text-anchor="start" fill="#142f43">“等等，这一页放下面，其他照旧。”</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif"><title>从看懂画面到验证任务</title><defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#006b62"/></marker></defs>
+<rect x="0" y="0" width="800" height="600" rx="16" fill="#f5f8f8"/>
+<rect x="0" y="0" width="800" height="80" rx="0" fill="#142f43"/>
+<text x="32" y="51" font-size="31" font-weight="650" text-anchor="start" fill="#fff">从看懂画面到验证任务</text>
+<text x="760" y="50" font-size="28" font-weight="650" text-anchor="end" fill="#9cddd3">06</text>
+<text x="28" y="128" font-size="26" font-weight="650" text-anchor="start" fill="#006b62">2023</text>
+<path d="M129 119L129 181" stroke="#bdcfce" stroke-width="2"/>
+<rect x="121" y="111" width="16" height="16" rx="8" fill="#006b62"/>
+<text x="159" y="128" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">RT-2</text>
+<text x="434" y="128" font-size="25" font-weight="400" text-anchor="start" fill="#496373">视觉语言与机器人动作</text>
+<path d="M30 151L768 151" stroke="#bdcfce" stroke-width="2"/>
+<text x="28" y="190" font-size="26" font-weight="650" text-anchor="start" fill="#006b62">2024</text>
+<path d="M129 181L129 243" stroke="#bdcfce" stroke-width="2"/>
+<rect x="121" y="173" width="16" height="16" rx="8" fill="#006b62"/>
+<text x="159" y="190" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">SeeClick</text>
+<text x="434" y="190" font-size="25" font-weight="400" text-anchor="start" fill="#496373">从指令定位屏幕元素</text>
+<path d="M129 243L129 305" stroke="#bdcfce" stroke-width="2"/>
+<rect x="121" y="235" width="16" height="16" rx="8" fill="#759d9c"/>
+<text x="159" y="252" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">OSWorld</text>
+<text x="434" y="252" font-size="25" font-weight="400" text-anchor="start" fill="#496373">根据环境终态验收任务</text>
+<path d="M129 305L129 367" stroke="#bdcfce" stroke-width="2"/>
+<rect x="121" y="297" width="16" height="16" rx="8" fill="#759d9c"/>
+<text x="159" y="314" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">VideoLLM-online</text>
+<text x="434" y="314" font-size="25" font-weight="400" text-anchor="start" fill="#496373">在视频流中选择回应时机</text>
+<path d="M129 367L129 429" stroke="#bdcfce" stroke-width="2"/>
+<rect x="121" y="359" width="16" height="16" rx="8" fill="#759d9c"/>
+<text x="159" y="376" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">Moshi</text>
+<text x="434" y="376" font-size="25" font-weight="400" text-anchor="start" fill="#496373">全双工语音对话</text>
+<path d="M30 399L768 399" stroke="#bdcfce" stroke-width="2"/>
+<text x="28" y="438" font-size="26" font-weight="650" text-anchor="start" fill="#006b62">2025</text>
+<path d="M129 429L129 491" stroke="#bdcfce" stroke-width="2"/>
+<rect x="121" y="421" width="16" height="16" rx="8" fill="#006b62"/>
+<text x="159" y="438" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">UI-TARS</text>
+<text x="434" y="438" font-size="25" font-weight="400" text-anchor="start" fill="#496373">从多步轨迹中学习纠错</text>
+<path d="M129 491L129 553" stroke="#bdcfce" stroke-width="2"/>
+<rect x="121" y="483" width="16" height="16" rx="8" fill="#759d9c"/>
+<text x="159" y="500" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">GUI-R1</text>
+<text x="434" y="500" font-size="25" font-weight="400" text-anchor="start" fill="#496373">界面动作的强化微调</text>
+<rect x="121" y="545" width="16" height="16" rx="8" fill="#759d9c"/>
+<text x="159" y="562" font-size="25" font-weight="650" text-anchor="start" fill="#142f43">OSWorld-Human</text>
+<text x="434" y="562" font-size="25" font-weight="400" text-anchor="start" fill="#496373">测量耗时和多余步骤</text>
+</svg>
