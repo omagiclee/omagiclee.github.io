@@ -1,3 +1,4 @@
+const { openBrowser } = require('./test-browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
@@ -22,7 +23,7 @@ async function main() {
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({ channel: 'chromium', headless: true });
+  const browser = await openBrowser(chromium, { channel: 'chromium', headless: true });
   const context = await browser.newContext();
   await context.route('**/*', (route) => {
     const url = new URL(route.request().url());

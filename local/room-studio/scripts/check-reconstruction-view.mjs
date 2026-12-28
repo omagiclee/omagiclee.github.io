@@ -1,8 +1,9 @@
+import { openBrowser } from '../../../scripts/test-browser.cjs';
 import { chromium } from '../../../node_modules/playwright/index.mjs';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const report = JSON.parse(await readFile('test-results/reconstruction.json'));
-const browser = await chromium.launch({ channel: 'chromium', headless: true });
+const browser = await openBrowser(chromium, { channel: 'chromium', headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1080 } });
   const errors = [];

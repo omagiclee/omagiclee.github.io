@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const { openBrowser } = require('./test-browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -28,7 +29,7 @@ const mockSDK = `(() => {
 function readiness() { return new Promise((resolve,reject) => { let output=''; const timer=setTimeout(()=>reject(new Error('Server timeout')),20000); server.stdout.on('data',chunk=>{output+=chunk; const match=output.match(/(?:Local Photos|本地相册): (http:\/\/127\.0\.0\.1:\d+)/);if(match){clearTimeout(timer);resolve(match[1]);}});server.on('error',reject); }); }
 async function main() {
   const base = await readiness();
-  browser = await chromium.launch({ channel:'chromium',headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{}) });
+  browser = await openBrowser(chromium, { channel:'chromium',headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{}) });
   const context = await browser.newContext({viewport:{width:1440,height:1000}});
   const page = await context.newPage();
   const origins = new Set(), errors = [], network = [];

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const { openBrowser } = require('./test-browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
@@ -28,7 +29,7 @@ const server = http.createServer((request, response) => {
 (async () => {
   await fsp.mkdir(screenshots, { recursive: true });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(1314, '127.0.0.1', resolve); });
-  const browser = await chromium.launch({ headless: true, channel: 'chromium', ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
+  const browser = await openBrowser(chromium, { headless: true, channel: 'chromium', ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
   const apiRequests = [];

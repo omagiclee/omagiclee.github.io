@@ -1,3 +1,4 @@
+import { openBrowser } from '../../../scripts/test-browser.cjs';
 // A clearly synthetic fixture checks the real video -> native model pipeline.
 // It is never presented as a reconstruction of a user's room.
 import { chromium } from '../../../node_modules/playwright/index.mjs';
@@ -5,7 +6,7 @@ import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 const root = '/private/tmp/room-studio-reconstruction-test';
 await mkdir(root, { recursive: true });
-const browser = await chromium.launch({ channel: 'chromium', headless: true });
+const browser = await openBrowser(chromium, { channel: 'chromium', headless: true });
 let frames;
 try {
   const page = await browser.newPage(); await page.goto('http://127.0.0.1:4178');

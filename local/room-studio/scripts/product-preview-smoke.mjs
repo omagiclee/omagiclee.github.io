@@ -1,10 +1,11 @@
+import { openBrowser } from '../../../scripts/test-browser.cjs';
 import { chromium } from '../../../node_modules/playwright/index.mjs';
 import { readFile, writeFile, rm } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const base = 'http://127.0.0.1:4178';
 const job = JSON.parse(await readFile('test-results/gsplat-fixture.json'));
 let backup; try { backup = await readFile('.data/design.json'); } catch {}
-const browser = await chromium.launch({ channel: 'chromium', headless: true });
+const browser = await openBrowser(chromium, { channel: 'chromium', headless: true });
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1080 } }); const page = await context.newPage();
   const errors = []; page.on('pageerror', e => { errors.push(e.message); console.error(e.message); }); page.on('requestfailed', r => { errors.push(r.url()); console.error(r.url()); });

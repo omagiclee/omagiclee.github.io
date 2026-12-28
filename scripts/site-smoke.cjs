@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const { openBrowser } = require('./test-browser.cjs');
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -110,7 +111,7 @@ async function main() {
   let browser;
   let context;
   try {
-    browser = await chromium.launch({
+    browser = await openBrowser(chromium, {
       channel: 'chromium',
       headless: true,
       ...(executablePath ? { executablePath } : {}),

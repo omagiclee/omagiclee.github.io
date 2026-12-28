@@ -1,3 +1,4 @@
+const { openBrowser } = require('./test-browser.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -10,7 +11,7 @@ const server=spawn(path.join(root,'.local-photos/venv/bin/python'),['local/photo
 let browser;
 function ready(){return new Promise((resolve,reject)=>{let out='';const timeout=setTimeout(()=>reject(Error('Fixture did not start')),20000);server.stdout.on('data',data=>{out+=data;const m=out.match(/Test Organizer: (http:\/\/127\.0\.0\.1:\d+)/);if(m){clearTimeout(timeout);resolve(m[1]);}});server.stderr.on('data',data=>process.stderr.write(data));server.once('error',reject);});}
 async function main(){
- const base=await ready();browser=await chromium.launch({channel:'chromium',headless:true});
+ const base=await ready();browser=await openBrowser(chromium, {channel:'chromium',headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:1050}}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',route=>{const u=new URL(route.request().url());return ['http:','https:'].includes(u.protocol)&&u.origin!==base?route.abort():route.continue();});

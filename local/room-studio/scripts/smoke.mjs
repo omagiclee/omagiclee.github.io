@@ -1,3 +1,4 @@
+import { openBrowser } from '../../../scripts/test-browser.cjs';
 import { chromium } from '../../../node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
@@ -5,7 +6,7 @@ const base = 'http://127.0.0.1:4178';
 await mkdir('test-results', { recursive: true });
 let savedFile;
 try { savedFile = await readFile('.data/design.json'); } catch {}
-const browser = await chromium.launch({ channel: 'chromium', headless: true });
+const browser = await openBrowser(chromium, { channel: 'chromium', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1080 }, deviceScaleFactor: 1 });
 const page = await context.newPage();
 const errors = [], external = [];

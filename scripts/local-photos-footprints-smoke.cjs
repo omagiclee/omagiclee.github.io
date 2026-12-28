@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+const { openBrowser } = require('./test-browser.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -23,7 +24,7 @@ const mockSDK = `(()=>{
 })();`;
 function ready() { return new Promise((resolve, reject) => { let output = ''; const timer = setTimeout(() => reject(new Error('Server timeout')), 20000); server.stdout.on('data', data => { output += data; const match = output.match(/(?:Local Photos|本地相册): (http:\/\/127\.0\.0\.1:\d+)/); if (match) { clearTimeout(timer); resolve(match[1]); } }); server.once('error', reject); }); }
 async function main() {
-  const base = await ready(); browser = await chromium.launch({ channel: 'chromium', headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
+  const base = await ready(); browser = await openBrowser(chromium, { channel: 'chromium', headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
   const context = await browser.newContext({ viewport: { width: 1500, height: 1050 } }), page = await context.newPage();
   const errors = [], remote = new Set(); page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => {

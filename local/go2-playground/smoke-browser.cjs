@@ -1,3 +1,4 @@
+const { openBrowser } = require('../../scripts/test-browser.cjs');
 const { chromium } = require('../../node_modules/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -6,7 +7,7 @@ const url = 'http://127.0.0.1:8766';
 const root = __dirname;
 
 (async () => {
-  const browser = await chromium.launch({headless:true,executablePath:chromium.executablePath()});
+  const browser = await openBrowser(chromium, {headless:true,executablePath:chromium.executablePath()});
   const page = await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
   const errors = [];
   page.on('pageerror',e=>errors.push(e.message));
