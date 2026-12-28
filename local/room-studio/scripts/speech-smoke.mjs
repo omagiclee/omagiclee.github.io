@@ -1,9 +1,17 @@
+import { openBrowser } from '../../../scripts/test-browser.cjs';
 import { chromium } from '../../../node_modules/playwright/index.mjs';
 import path from 'node:path';
+import { installSpeechInput } from './speech-input.mjs';
 import assert from 'node:assert/strict';
-const browser = await chromium.launch({ channel: 'chromium', headless: true, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-audio-capture=${path.resolve('.data/test-command.wav')}%noloop`] });
+const fixture = path.resolve('.data/test-command.wav');
+const browser = await openBrowser(chromium, {
+  channel: 'chromium', headless: true,
+  args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream',
+    `--use-file-for-fake-audio-capture=${fixture}%noloop`],
+}, true);
 try {
   const context = await browser.newContext({ permissions: ['microphone'], viewport: { width: 1440, height: 1080 } });
+  if (process.env.CODEX_PLAYWRIGHT_DIR) await installSpeechInput(context, fixture);
   const page = await context.newPage(); await page.goto('http://127.0.0.1:4178');
   await page.waitForFunction(() => document.getElementById('voiceState').textContent === '离线语音');
   await page.locator('#sampleButton').click();
