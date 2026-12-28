@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 416" role="img" aria-labelledby="title desc">
+  <title id="title">有 AI 帮忙练习，和独立考试时的表现</title>
+  <desc id="desc">每个阶段相对同阶段对照组比较。练习时普通对话组高 48%，教学提示组高 127%。撤去工具后，普通组低 17%，教学提示组与对照组差异不显著。</desc>
+  <rect width="720" height="416" rx="16" fill="#f3f7fb"/>
+  <g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#182f48" font-size="22">
+    <text x="30" y="44" font-size="25" font-weight="650">同一组学生，换个测验方式</text>
+    <text x="30" y="78" fill="#475e75" font-size="19">成绩相对各阶段对照组的变化</text>
+    <path d="M30 100H690 M30 239H690" stroke="#c6d4df"/>
+    <path d="M277 116V222 M277 257V362" stroke="#8298ad" stroke-dasharray="5 4" stroke-width="2"/>
+    <g font-weight="600">
+      <text x="30" y="175">练习</text><text x="30" y="316">独立考试</text>
+    </g>
+    <text x="140" y="151">普通对话</text><text x="140" y="207">教学提示</text>
+    <text x="140" y="291">普通对话</text><text x="140" y="347">教学提示</text>
+    <rect x="277" y="130" width="120" height="25" fill="#375eb4"/>
+    <rect x="277" y="186" width="317.5" height="25" fill="#147968"/>
+    <rect x="234.5" y="270" width="42.5" height="25" fill="#b94329"/>
+    <g font-size="25" font-weight="650">
+      <text x="411" y="151" fill="#24489a">+48%</text>
+      <text x="608" y="207" fill="#006a5c">+127%</text>
+      <text x="292" y="291" fill="#a3371f">−17%</text>
+    </g>
+    <text x="292" y="347" fill="#006a5c">与对照组差异不显著</text>
+    <text x="30" y="395" font-size="17" fill="#485c74">数据来源　Bastani 等，PNAS（2025）　虚线为对照组基准</text>
+  </g>
+</svg>
