@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+<title id="title">Decision Model</title>
+<desc id="desc">以专用评分头为例，视频和带有选项的问题经多模态主干处理，候选项打分并归一化为概率。</desc>
+<style>
+text{font:600 15px -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#243b53}
+text.sub{font-weight:400;font-size:13px;fill:#495f77}
+.input{fill:#edf4ff;stroke:#90afd5}
+.latent{fill:#f3f6fa;stroke:#b2c4d7}
+.op{fill:#fff1d8;stroke:#dca855}
+.end{fill:#ddf4ed;stroke:#6fbcac}
+text.endtext{fill:#065950}
+text.optext{fill:#744707}
+path.line{fill:none;stroke:#59718a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arr)}
+.narrow{display:none}
+@media(max-width:539px){.narrow{display:inline}.wide{display:none}.narrow text{font-size:14px}.narrow text.sub{font-size:12px}}
+@media(prefers-color-scheme:dark){
+text{fill:#e2ecf5}text.sub{fill:#bacadd}
+.input{fill:#1d3854;stroke:#4a739d}.latent{fill:#283545;stroke:#51677c}
+.op{fill:#48351a;stroke:#b68648}.end{fill:#123d3c;stroke:#3d928b}
+text.endtext{fill:#a6efe3}text.optext{fill:#ffda92}
+path.line{stroke:#9bb1c7}#arr path{fill:#9bb1c7}}
+</style>
+<defs>
+  <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#59718a"/></marker>
+</defs>
+<svg class="wide" width="100%" height="100%" viewBox="0 0 692 108">
+<rect x="3" y="6" width="94" height="39" rx="6" class="input"/>
+<text x="50" y="30.5" class="inputtext">视频片段</text>
+<rect x="3" y="63" width="94" height="39" rx="6" class="input"/>
+<text x="50" y="87.5" class="inputtext">题目与选项</text>
+<rect x="124" y="6" width="125" height="39" rx="6" class="latent"/>
+<text x="186.5" y="30.5" class="latenttext">视觉编码器</text>
+<rect x="124" y="63" width="125" height="39" rx="6" class="latent"/>
+<text x="186.5" y="87.5" class="latenttext">文本分词</text>
+<path class="line" d="M97 25.5H121"/>
+<path class="line" d="M97 82.5H121"/>
+<rect x="276" y="26" width="136" height="56" rx="6" class="latent"/>
+<text x="344" y="50" class="latenttext">多模态主干</text>
+<text x="344" y="69" class="sub">融合视觉与文本</text>
+<rect x="439" y="26" width="108" height="56" rx="6" class="op"/>
+<text x="493" y="50" class="optext">选项评分头</text>
+<text x="493" y="69" class="sub">打分并归一化</text>
+<rect x="574" y="26" width="115" height="56" rx="6" class="end"/>
+<text x="631.5" y="50" class="endtext">选项概率</text>
+<text x="631.5" y="69" class="sub">例如 P(是)</text>
+<path class="line" d="M249 25.5H262V44H273"/>
+<path class="line" d="M249 82.5H262V64H273"/>
+<path class="line" d="M412 54H436"/>
+<path class="line" d="M547 54H571"/>
+</svg>
+<svg class="narrow" width="100%" height="100%" viewBox="0 0 336 164">
+<rect x="3" y="3" width="97" height="38" rx="6" class="input"/>
+<text x="51.5" y="27" class="inputtext">视频片段</text>
+<rect x="3" y="57" width="97" height="38" rx="6" class="input"/>
+<text x="51.5" y="81" class="inputtext">题目与选项</text>
+<rect x="124" y="3" width="96" height="38" rx="6" class="latent"/>
+<text x="172" y="27" class="latenttext">视觉编码器</text>
+<rect x="124" y="57" width="96" height="38" rx="6" class="latent"/>
+<text x="172" y="81" class="latenttext">文本分词</text>
+<path class="line" d="M100 22H121"/>
+<path class="line" d="M100 76H121"/>
+<rect x="243" y="22" width="90" height="54" rx="6" class="latent"/>
+<text x="288" y="54" class="latenttext">多模态主干</text>
+<path class="line" d="M220 22H232V36H240"/>
+<path class="line" d="M220 76H232V62H240"/>
+<rect x="222" y="120" width="111" height="40" rx="6" class="op"/>
+<text x="277.5" y="145" class="optext">选项评分头</text>
+<rect x="38" y="120" width="138" height="40" rx="6" class="end"/>
+<text x="107" y="145" class="endtext">选项概率</text>
+<path class="line" d="M288 76V117"/>
+<path class="line" d="M222 140H179"/>
+</svg>
+</svg>

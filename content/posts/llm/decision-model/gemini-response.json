@@ -1,0 +1,54 @@
+{
+  "answers": {
+    "weather": {
+      "type": "choice",
+      "choice": "snow",
+      "probabilities": {
+        "snow": 0.96,
+        "rain": 0.02,
+        "none": 0.01,
+        "other": 0.01
+      },
+      "confidence": 0.96
+    },
+    "pedestrian": {
+      "type": "noul",
+      "noul": 0.92,
+      "confidence": 0.92
+    },
+    "visibility": {
+      "type": "score",
+      "score": 1.2,
+      "legend": {
+        "0": "几乎看不见远景",
+        "1": "仅能看见模糊的轮廓",
+        "2": "能辨认主要轮廓",
+        "3": "能辨认部分细节",
+        "4": "细节清晰可见"
+      },
+      "probabilities": {
+        "0": 0.12,
+        "1": 0.62,
+        "2": 0.21,
+        "3": 0.04,
+        "4": 0.01
+      },
+      "confidence": 0.82
+    }
+  },
+  "usage": {
+    "total_input_tokens": 3024,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 208
+      },
+      {
+        "modality": "image",
+        "tokens": 2816
+      }
+    ],
+    "total_output_tokens": 0,
+    "total_tokens": 3024
+  }
+}

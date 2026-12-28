@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-labelledby="title desc">
+<title id="title">Retrieval-based Classification</title>
+<desc id="desc">视觉编码器提取视频向量，用它查询已标注样本库，按近邻标签投票。</desc>
+<style>
+text{font:600 15px -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;text-anchor:middle;fill:#243b53}
+text.sub{font-weight:400;font-size:13px;fill:#495f77}
+.input{fill:#edf4ff;stroke:#90afd5}
+.latent{fill:#f3f6fa;stroke:#b2c4d7}
+.op{fill:#fff1d8;stroke:#dca855}
+.end{fill:#ddf4ed;stroke:#6fbcac}
+text.endtext{fill:#065950}
+text.optext{fill:#744707}
+path.line{fill:none;stroke:#59718a;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arr)}
+.narrow{display:none}
+@media(max-width:539px){.narrow{display:inline}.wide{display:none}.narrow text{font-size:14px}.narrow text.sub{font-size:12px}}
+@media(prefers-color-scheme:dark){
+text{fill:#e2ecf5}text.sub{fill:#bacadd}
+.input{fill:#1d3854;stroke:#4a739d}.latent{fill:#283545;stroke:#51677c}
+.op{fill:#48351a;stroke:#b68648}.end{fill:#123d3c;stroke:#3d928b}
+text.endtext{fill:#a6efe3}text.optext{fill:#ffda92}
+path.line{stroke:#9bb1c7}#arr path{fill:#9bb1c7}}
+</style>
+<defs>
+  <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#59718a"/></marker>
+</defs>
+<svg class="wide" width="100%" height="100%" viewBox="0 0 692 108">
+<rect x="3" y="6" width="94" height="39" rx="6" class="input"/>
+<text x="50" y="30.5" class="inputtext">视频片段</text>
+<rect x="124" y="6" width="125" height="39" rx="6" class="latent"/>
+<text x="186.5" y="30.5" class="latenttext">视觉编码器</text>
+<rect x="124" y="63" width="125" height="39" rx="6" class="input"/>
+<text x="186.5" y="87.5" class="inputtext">已标注样本库</text>
+<rect x="276" y="26" width="136" height="56" rx="6" class="op"/>
+<text x="344" y="50" class="optext">向量检索</text>
+<text x="344" y="69" class="sub">取 k 条近邻</text>
+<rect x="439" y="26" width="108" height="56" rx="6" class="op"/>
+<text x="493" y="50" class="optext">标签投票</text>
+<text x="493" y="69" class="sub">按票数选择</text>
+<rect x="574" y="26" width="115" height="56" rx="6" class="end"/>
+<text x="631.5" y="50" class="endtext">预测类别</text>
+<text x="631.5" y="69" class="sub">近邻支持率</text>
+<path class="line" d="M97 25.5H121"/>
+<path class="line" d="M249 25.5H262V44H273"/>
+<path class="line" d="M249 82.5H262V64H273"/>
+<path class="line" d="M412 54H436"/>
+<path class="line" d="M547 54H571"/>
+</svg>
+<svg class="narrow" width="100%" height="100%" viewBox="0 0 336 167">
+<rect x="2" y="4" width="95" height="38" rx="6" class="input"/>
+<text x="49.5" y="28" class="inputtext">视频片段</text>
+<rect x="2" y="65" width="95" height="38" rx="6" class="latent"/>
+<text x="49.5" y="89" class="latenttext">视觉编码器</text>
+<rect x="118" y="4" width="100" height="38" rx="6" class="input"/>
+<text x="168" y="28" class="inputtext">已标注样本库</text>
+<rect x="118" y="65" width="100" height="38" rx="6" class="op"/>
+<text x="168" y="89" class="optext">近邻检索</text>
+<rect x="239" y="65" width="95" height="38" rx="6" class="op"/>
+<text x="286.5" y="89" class="optext">标签投票</text>
+<rect x="239" y="125" width="95" height="38" rx="6" class="end"/>
+<text x="286.5" y="149" class="endtext">预测类别</text>
+<path class="line" d="M49.5 42V62"/>
+<path class="line" d="M168 42V62"/>
+<path class="line" d="M97 84H115"/>
+<path class="line" d="M218 84H236"/>
+<path class="line" d="M286.5 103V122"/>
+</svg>
+</svg>
